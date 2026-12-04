@@ -6,30 +6,46 @@ from db.models import Actor, Genre
 
 
 def main() -> QuerySet:
-    # Create
-    Genre.objects.create(name="Western")
-    Genre.objects.create(name="Action")
-    Genre.objects.create(name="Dramma")
+    genres = ["Western", "Action", "Dramma"]
+    actors = [
+        ("George", "Klooney"),
+        ("Kianu", "Reaves"),
+        ("Scarlett", "Keegan"),
+        ("Will", "Smith"),
+        ("Jaden", "Smith"),
+        ("Scarlett", "Johansson"),
+    ]
 
-    Actor.objects.create(first_name="George", last_name="Klooney")
-    Actor.objects.create(first_name="Kianu", last_name="Reaves")
-    Actor.objects.create(first_name="Scarlett", last_name="Keegan")
-    Actor.objects.create(first_name="Will", last_name="Smith")
-    Actor.objects.create(first_name="Jaden", last_name="Smith")
-    Actor.objects.create(first_name="Scarlett", last_name="Johansson")
+    for name in genres:
+        Genre.objects.create(name=name)
 
-    # Update
-    Genre.objects.filter(name="Dramma").update(name="Drama")
-    Actor.objects.filter(
-        first_name="George", last_name="Klooney"
-    ).update(last_name="Clooney")
-    Actor.objects.filter(
-        first_name="Kianu", last_name="Reaves"
-    ).update(first_name="Keanu", last_name="Reeves")
+    for first_name, last_name in actors:
+        Actor.objects.create(first_name=first_name, last_name=last_name)
 
-    # Delete
-    Genre.objects.filter(name="Action").delete()
-    Actor.objects.filter(first_name="Scarlett").delete()
+    genre_updates = [
+        ("Dramma", "Drama"),
+    ]
+    actor_updates = [
+        ("George", "Klooney", "George", "Clooney"),
+        ("Kianu", "Reaves", "Keanu", "Reeves"),
+    ]
 
-    # Return
+    for old_name, new_name in genre_updates:
+        Genre.objects.filter(name=old_name).update(name=new_name)
+
+    for old_first, old_last, new_first, new_last in actor_updates:
+        Actor.objects.filter(
+            first_name=old_first,
+            last_name=old_last,
+        ).update(first_name=new_first, last_name=new_last)
+
+    genres_to_delete = ["Action"]
+    actor_first_names_to_delete = ["Scarlett"]
+
+    for name in genres_to_delete:
+        Genre.objects.filter(name=name).delete()
+
+    for first_name in actor_first_names_to_delete:
+        Actor.objects.filter(first_name=first_name).delete()
+
     return Actor.objects.filter(last_name="Smith").order_by("first_name")
