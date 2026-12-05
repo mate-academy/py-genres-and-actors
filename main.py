@@ -3,7 +3,7 @@ import init_django_orm  # noqa: F401
 from django.db.models import QuerySet
 from db.models import Genre, Actor
 
-list_of_genres = [("Western"), ("Action"), ("Dramma")]
+list_of_genres = ("Western", "Action", "Dramma")
 list_of_actors = [
     ("George", "Klooney"),
     ("Kianu", "Reaves"),
