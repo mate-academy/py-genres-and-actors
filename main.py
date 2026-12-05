@@ -10,11 +10,14 @@ def main() -> QuerySet:
     for genre in genres:
         Genre.objects.create(name=genre)
 
-    actors = ["George Klooney", "Kianu Reaves", "Scarlett Keegan",
-              "Will Smith", "Jaden Smith", "Scarlett Johansson"]
-    for actor in actors:
-        f_name, l_name = actor.split()
-        Actor.objects.create(first_name=f_name, last_name=l_name)
+    actors = [("George", "Klooney"),
+              ("Kianu", "Reaves"),
+              ("Scarlett", "Keegan"),
+              ("Will", "Smith"),
+              ("Jaden", "Smith"),
+              ("Scarlett", "Johansson")]
+    for first_name, last_name in actors:
+        Actor.objects.create(first_name=first_name, last_name=last_name)
 
     # Update
     Genre.objects.filter(name="Dramma").update(name="Drama")
