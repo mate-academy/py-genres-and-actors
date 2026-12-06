@@ -5,14 +5,9 @@ from db.models import Actor, Genre
 
 
 def main() -> QuerySet:
-    genres = [
-        ("Western",),
-        ("Action",),
-        ("Dramma",)
-    ]
-
-    for genre in genres:
-        Genre.objects.create(name=genre[0])
+    genres = ("Western", "Action", "Dramma")
+    for genre_name in genres:
+        Genre.objects.create(name=genre_name)
 
     actors = [
         ("George", "Klooney"),
