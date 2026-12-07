@@ -4,21 +4,20 @@ from django.db.models import QuerySet
 
 
 def main() -> QuerySet:
-    genres = ["Western", "Action", "Dramma"]
+    genres = [("Western", ), ("Action", ), ("Dramma", )]
     actors = [
-        "George Klooney",
-        "Kianu Reaves",
-        "Scarlett Keegan",
-        "Will Smith",
-        "Jaden Smith",
-        "Scarlett Johansson"
+        ("George", "Klooney"),
+        ("Kianu", "Reaves"),
+        ("Scarlett", "Keegan"),
+        ("Will", "Smith"),
+        ("Jaden", "Smith"),
+        ("Scarlett", "Johansson")
     ]
 
-    for genre in genres:
-        Genre.objects.create(name=genre)
+    for genre_name, in genres:
+        Genre.objects.create(name=genre_name)
 
-    for actor in actors:
-        name, surname = actor.split()
+    for name, surname in actors:
         Actor.objects.create(first_name=name, last_name=surname)
 
     Genre.objects.filter(name="Dramma").update(name="Drama")
