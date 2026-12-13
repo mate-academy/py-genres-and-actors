@@ -6,7 +6,11 @@ from db.models import Actor, Genre
 
 
 def main() -> QuerySet:
-    genres = ["Western", "Action", "Dramma"]
+    genres = [
+        ("Western",),
+        ("Action",),
+        ("Dramma",),
+    ]
 
     actors = [
         ("George", "Klooney"),
@@ -17,7 +21,7 @@ def main() -> QuerySet:
         ("Scarlett", "Johansson"),
     ]
 
-    for name in genres:
+    for (name,) in genres:
         Genre.objects.create(name=name)
 
     for first_name, last_name in actors:
@@ -36,7 +40,10 @@ def main() -> QuerySet:
     Actor.objects.filter(
         first_name="Kianu",
         last_name="Reaves",
-    ).update(first_name="Keanu", last_name="Reeves")
+    ).update(
+        first_name="Keanu",
+        last_name="Reeves",
+    )
 
     Genre.objects.filter(name="Action").delete()
 
