@@ -1,54 +1,17 @@
 
-import init_django_orm  # noqa: F401
-from django.db.models import QuerySet
-
-from db.models import Actor, Genre
+from django.db import models
 
 
-def main() -> QuerySet:
-    genres = [
-        ("Western",),
-        ("Action",),
-        ("Dramma",),
-    ]
+class Genre(models.Model):
+    name = models.CharField(max_length=255)
 
-    actors = [
-        ("George", "Klooney"),
-        ("Kianu", "Reaves"),
-        ("Scarlett", "Keegan"),
-        ("Will", "Smith"),
-        ("Jaden", "Smith"),
-        ("Scarlett", "Johansson"),
-    ]
+    def __str__(self):
+        return self.name
 
-    for (name,) in genres:
-        Genre.objects.create(name=name)
 
-    for first_name, last_name in actors:
-        Actor.objects.create(
-            first_name=first_name,
-            last_name=last_name,
-        )
+class Actor(models.Model):
+    first_name = models.CharField(max_length=255)
+    last_name = models.CharField(max_length=255)
 
-    Genre.objects.filter(name="Dramma").update(name="Drama")
-
-    Actor.objects.filter(
-        first_name="George",
-        last_name="Klooney",
-    ).update(last_name="Clooney")
-
-    Actor.objects.filter(
-        first_name="Kianu",
-        last_name="Reaves",
-    ).update(
-        first_name="Keanu",
-        last_name="Reeves",
-    )
-
-    Genre.objects.filter(name="Action").delete()
-
-    Actor.objects.filter(first_name="Scarlett").delete()
-
-    return Actor.objects.filter(
-        last_name="Smith"
-    ).order_by("first_name")
+    def __str__(self):
+        return f"{self.first_name} {self.last_name}"
