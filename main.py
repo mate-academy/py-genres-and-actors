@@ -8,15 +8,13 @@ from db.models import Genre, Actor
 def main() -> QuerySet:
     genre_list = ["Western", "Action", "Dramma"]
     actor_list = [
-        "George Klooney", "Kianu Reaves", "Scarlett Keegan",
-        "Will Smith", "Jaden Smith", "Scarlett Johansson"
+        ("George", "Klooney"), ("Kianu", "Reaves"), ("Scarlett", "Keegan"),
+        ("Will", "Smith"), ("Jaden", "Smith"), ("Scarlett", "Johansson")
     ]
 
     for genre in genre_list:
         Genre.objects.create(name=genre)
-    for actor_first_name, actor_last_name in (
-            actor.split() for actor in actor_list
-    ):
+    for actor_first_name, actor_last_name in actor_list:
         Actor.objects.create(
             first_name=actor_first_name, last_name=actor_last_name
         )
